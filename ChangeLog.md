@@ -2,6 +2,8 @@ Version numbers are made from a month and a year: for example,
 v26.8 is a release that occurred in August 2026.
 
 
+## v26.11
+
 * Import CLTK Greek lemmatization code and modules into the SEDES source tree (#100).
   SEDES uses only a very small subset of CLTK, which is otherwise a large dependency.
   It also resolve Python version incompatibility with the cltk package (#99).
