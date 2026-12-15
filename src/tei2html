@@ -4,8 +4,8 @@
 #   tei2html [OPTION...] IDENTIFIER FILENAME.xml... EXPECTANCY.csv > FILENAME.html
 #
 # IDENTIFIER is a short text identifier for the work that will be copied to the
-# output; e.g., "Il.". FILENAME.xml is one or more names of XML documents
-# containing the text of the work. EXPECTANCY is an expectancy CSV file as
+# output; e.g., "Il.". FILENAME.xml... is one or more names of XML documents
+# containing the text of the work. EXPECTANCY.csv is an expectancy CSV file as
 # produced by the expectancy program.
 #
 # The --by option controls the selection of variables according to which
@@ -15,6 +15,13 @@
 # on the left, then a slash character, then a comma-separated list of condition
 # variables on the right. Use a backslash to escape commas, slashes, and
 # backslashes in variable names. See the expectancy program for examples.
+#
+# The --shade-mapping-adjust option lets you control the steepness of the shaded
+# gradients that are used in some visualization modes.
+#
+# The --word-unit option lets you define what counts as a "word" for the purpose
+# of analysis. The supported values of the option are "word" and
+# "appositive-group".
 
 import appositive
 import collections
@@ -80,6 +87,9 @@ in variable names.
   -s NUM, --shade-mapping-adjust=NUM
               change steepness of shade mapping
                 (default {SHADE_MAPPING_ADJUST:.1f})
+  --word-unit=UNIT
+              merge words according to the given unit (default: "word")
+                known units: {', '.join(sorted(MERGE_WORD_OPTIONS.keys()))}
   -h, --help  show this help
 """, end="", file=file)
 

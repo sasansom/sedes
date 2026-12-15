@@ -4,10 +4,15 @@
 # standard output as CSV, one row per word.
 #
 # Usage:
-#   tei2csv IDENTIFIER FILENAME.xml... > FILENAME.csv
+#   tei2csv [OPTION...] IDENTIFIER FILENAME.xml... > FILENAME.csv
+#
 # IDENTIFIER is a short text identifier for the work that will be copied to the
-# output; e.g., "Il.". FILENAME.xml... is a list of names of XML documents
-# containing the text of the work.
+# output; e.g., "Il.". FILENAME.xml... is an ordered list of names of XML
+# documents containing the text of the work.
+#
+# The --word-unit option lets you define what counts as a "word" for the purpose
+# of analysis. The supported values of the option are "word" and
+# "appositive-group".
 
 import csv
 import getopt
@@ -32,8 +37,9 @@ Usage: {sys.argv[0]} IDENTIFIER FILENAME.xml... > FILENAME.csv
 IDENTIFIER is a short text identifier for the work; e.g., "Il.".
 FILENAME.XML... is a list of TEI XML documents containing the text of the work.
 
-  --word-unit=UNIT  merge words according to the given unit (default "word")
-                    known units: {', '.join(sorted(MERGE_WORD_OPTIONS.keys()))}
+  --word-unit=UNIT
+              merge words according to the given unit (default "word")
+                known units: {', '.join(sorted(MERGE_WORD_OPTIONS.keys()))}
   -h, --help        show this help
 """, end="", file=file)
 
