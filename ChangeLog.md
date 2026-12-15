@@ -2,6 +2,26 @@ Version numbers are made from a month and a year: for example,
 v26.8 is a release that occurred in August 2026.
 
 
+* Makefile and make.sh now support variables to set common options provided
+  to the tei2csv, expectancy, and tei2html programs. The new variables are:
+
+  * `TEI2CSV_OPTIONS`
+  * `EXPECTANCY_OPTIONS`
+  * `TEI2HTML_OPTIONS`
+
+  You may set these variables in the environment when running `make` or `make.sh`:
+
+  ```
+  TEI2CSV_OPTIONS="--word-unit=word EXPECTANCY_OPTIONS="--by sedes/lemma" TEI2HTML_OPTIONS="--word-unit=word --by sedes/lemma --shade-mapping-adjust=1.0" make -j4
+  TEI2CSV_OPTIONS="--word-unit=word EXPECTANCY_OPTIONS="--by sedes/lemma" TEI2HTML_OPTIONS="--word-unit=word --by sedes/lemma --shade-mapping-adjust=1.0" ./make.sh
+  ```
+
+  Or, you may provide them as variable overrides to `make`:
+
+  ```
+  make -j4 TEI2CSV_OPTIONS="--word-unit=word EXPECTANCY_OPTIONS="--by sedes/lemma" TEI2HTML_OPTIONS="--word-unit=word --by sedes/lemma --shade-mapping-adjust=1.0"
+  ```
+
 ## v26.11
 
 * Import CLTK Greek lemmatization code and modules into the SEDES source tree (#100).
